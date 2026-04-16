@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Janusz Martello Safaris</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+  }
+
+  header {
+    background: #111;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo img {
+    height: 50px;
+  }
+
+  .logo span {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  header img {
+    max-width: 300px;
+    width: 100%;
+  }
+
+  header h1 { font-size: 2.5rem; margin: 20px 0 0; }
+  header p { font-size: 1.2rem; }
+
+  .btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: orange;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+  }
+
+  nav {
+    background: #222;
+    display: flex;
+    justify-content: center;
+  }
+
+  nav a {
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+  }
+
+  nav a:hover { background: #444; }
+
+  .section {
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    background: white;
+    margin: 15px;
+    width: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card button {
+    margin: 15px;
+    padding: 10px;
+    width: 90%;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  form {
+    max-width: 400px;
+    margin: auto;
+    text-align: left;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+  }
+
+  footer {
+    background: #222;
+    color: white;
+    padding: 15px;
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="/mnt/data/ChatGPT Image Apr 15, 2026 at 05_17_02 PM.png" alt="Logo">
+    <span>Janusz Martello Safaris</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#tours">Tours</a>
+  <a href="#booking">Booking</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="section" id="tours">
+  <h2>Safari Packages</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801">
+      <h3>Maasai Mara</h3>
+      <p>3 Days Big Five safari experience.</p>
+      <button>Book Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+      <h3>Amboseli</h3>
+      <p>Elephants with Mt. Kilimanjaro views.</p>
+      <button>Book Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+      <h3>Tsavo</h3>
+      <p>Explore Kenya’s largest park.</p>
+      <button>Book Now</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <h2>Book Your Safari</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+
+    <select id="safari">
+      <option>Maasai Mara</option>
+      <option>Amboseli</option>
+      <option>Tsavo</option>
+    </select>
+
+    <input type="date" id="date" required>
+
+    <button class="btn" type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  <p>Email: hammbtn@gmail.com</p>
+</section>
+
+<footer>
+  <p>© 2026 Janusz Martello Safaris</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("Y0F2YghE-IWRffvqO");
+})();
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  emailjs.send(
+    "service_Ijrm2ds",
+    "template_53gx44m",
+    {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      safari: document.getElementById("safari").value,
+      date: document.getElementById("date").value
+    }
+  ).then(function(){
+    alert("Booking sent successfully!");
+  }, function(err){
+    alert("Failed to send booking.");
+    console.log(err);
+  });
+});
+</script>
+
+</body>
+</html>
